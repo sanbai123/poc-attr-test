@@ -1,0 +1,16 @@
+name: attr-test
+on:
+  pull_request_target:
+    branches: [ master ]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "actor=${{ github.actor }}"
+          echo "actor_id=${{ github.actor_id }}"
+          echo "event_name=${{ github.event_name }}"
+          echo "triggering_actor=${{ github.event.pull_request.author_association }}"
